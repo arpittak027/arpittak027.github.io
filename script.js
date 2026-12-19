@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (target.closest('#theme-toggle, .toggle-opt, #footer-copy-email, #batman-trigger, #toggle-snake-btn, #play-snake-btn, #exit-snake-btn, #restart-snake-btn, .pad-btn, #ios-haptic-label, #ios-haptic-switch')) {
       return;
     }
-    if (target.closest('.brand, #pill-nav a, .icon-btn, #menu-toggle, .mobile-links a, .mobile-pill, .inline-link, .row:not(.row-static), .head-link, .foot-link, .mail-fallback-link, .mail-fallback-close')) {
+    if (target.closest('.brand, #pill-nav a, .icon-btn, #menu-toggle, .mobile-links a, .mobile-pill, .inline-link, .row:not(.row-static), .project-meta-link, .project-card-media, .project-card-title-link, .project-card-source, .head-link, .foot-link, .mail-fallback-link, .mail-fallback-close')) {
       triggerHaptic('tap');
     }
   });

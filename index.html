@@ -59,7 +59,7 @@
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300..800&family=Manrope:wght@400..700&family=Noto+Sans+Devanagari:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=17.1">
+  <link rel="stylesheet" href="styles.css?v=17.2">
 </head>
 <body class="quiet">
   <div id="top" class="canvas">
@@ -191,7 +191,7 @@
           <div class="rows-list">
             <a href="#projects" class="row">
               <span class="row-label">Work<span class="row-arrow" aria-hidden="true">↗</span></span>
-              <span class="row-meta">Builds coming soon</span>
+              <span class="row-meta">Selected builds</span>
             </a>
             <a href="#stack" class="row">
               <span class="row-label">Craft<span class="row-arrow" aria-hidden="true">↗</span></span>
@@ -208,7 +208,7 @@
           </div>
         </section>
 
-        <!-- Projects (Coming Soon) -->
+        <!-- Projects -->
         <section id="projects" class="section" data-reveal aria-labelledby="projects-heading">
           <div class="section-head">
             <h2 id="projects-heading">Projects</h2>
@@ -221,22 +221,43 @@
           </div>
 
           <div id="projects-list-view" class="projects-list-view">
-            <div class="row row-static coming-soon-row">
-              <span class="row-label">Coming soon</span>
-              <span class="row-meta coming-soon-meta"><span class="live-dot" aria-hidden="true"></span>Projects are currently being curated and prepared</span>
+            <div class="rows-list">
+              <article class="project-list-item">
+                <a href="https://outpost-arpit.netlify.app" target="_blank" rel="noopener noreferrer" class="row project-row">
+                  <span class="row-label"><span class="live-dot" aria-hidden="true"></span>Outpost<span class="row-arrow" aria-hidden="true">↗</span></span>
+                  <span class="row-meta">Agentic AI workspace · Live canvas &amp; docs · 2026</span>
+                </a>
+                <div class="project-row-detail">
+                  <p class="project-row-desc">Collaborative AI workspace where an agent draws live diagrams on an infinite canvas and writes block-based specs alongside your team in real time.</p>
+                  <div class="project-row-foot">
+                    <span class="project-row-stack">Next.js · TypeScript · Gemini · tldraw · Supabase · Clerk</span>
+                    <span class="project-row-links">
+                      <a href="https://outpost-arpit.netlify.app" target="_blank" rel="noopener noreferrer" class="project-meta-link">Live ↗</a>
+                      <a href="https://github.com/arpittak027/OUTPOST" target="_blank" rel="noopener noreferrer" class="project-meta-link">GitHub ↗</a>
+                    </span>
+                  </div>
+                </div>
+              </article>
             </div>
           </div>
 
           <div id="projects-grid-view" class="projects-grid-view" hidden>
-            <div class="project-placeholder-card" style="--i:0">
-              <div class="project-shot project-shot-placeholder">
-                <span class="placeholder-tag">01 // COMING SOON</span>
-              </div>
+            <article class="project-card" style="--i:0">
+              <a href="https://outpost-arpit.netlify.app" target="_blank" rel="noopener noreferrer" class="project-card-media" aria-label="Open Outpost live app">
+                <div class="project-shot">
+                  <img src="assets/outpost-preview.png?v=17.2" alt="Outpost — Agentic AI workspace interface" class="project-shot-img" width="1024" height="640" loading="lazy">
+                </div>
+              </a>
               <div class="project-card-foot">
-                <span class="project-card-name">Case study in progress</span>
-                <span class="row-meta"><span class="live-dot" aria-hidden="true"></span>Coming soon</span>
+                <div class="project-card-top">
+                  <a href="https://outpost-arpit.netlify.app" target="_blank" rel="noopener noreferrer" class="project-card-title-link">
+                    <span class="project-card-name"><span class="live-dot" aria-hidden="true"></span>Outpost<span class="row-arrow" aria-hidden="true">↗</span></span>
+                  </a>
+                  <a href="https://github.com/arpittak027/OUTPOST" target="_blank" rel="noopener noreferrer" class="project-card-source">GitHub ↗</a>
+                </div>
+                <span class="row-meta">Agentic AI workspace · Live canvas &amp; docs</span>
               </div>
-            </div>
+            </article>
             <div class="project-placeholder-card" style="--i:1">
               <div class="project-shot project-shot-placeholder">
                 <span class="placeholder-tag">02 // COMING SOON</span>
@@ -416,6 +437,6 @@
     <label for="ios-haptic-switch" id="ios-haptic-label"></label>
   </div>
 
-  <script src="script.js?v=17.1"></script>
+  <script src="script.js?v=17.2"></script>
 </body>
 </html>

@@ -728,7 +728,7 @@ html.dark .theme-pill .moon-slot {
 }
 
 /* --------------------------------------------------------------------------
-   Projects Section (Coming Soon List & Grid Views)
+   Projects Section (List & Grid Views)
    -------------------------------------------------------------------------- */
 .view-toggle {
   display: inline-flex;
@@ -776,6 +776,57 @@ html.dark .theme-pill .moon-slot {
   display: none !important;
 }
 
+.project-list-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-row-detail {
+  padding: 2px 0 8px;
+}
+
+.project-row-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.project-row-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 7px;
+}
+
+.project-row-stack {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+
+.project-row-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+.project-meta-link,
+.project-card-source {
+  color: var(--muted);
+  transition: color 0.18s var(--ease);
+  white-space: nowrap;
+}
+
+.project-meta-link:hover,
+.project-card-source:hover {
+  color: var(--ink);
+}
+
 .projects-grid-view {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -783,6 +834,7 @@ html.dark .theme-pill .moon-slot {
   margin-top: 4px;
 }
 
+.project-card,
 .project-placeholder-card {
   display: flex;
   flex-direction: column;
@@ -804,10 +856,17 @@ html.dark .theme-pill .moon-slot {
   }
 }
 
+.project-card-media {
+  display: block;
+  border-radius: 10px;
+}
+
 .project-shot {
+  position: relative;
   width: 100%;
   aspect-ratio: 1.6;
   border-radius: 10px;
+  overflow: hidden;
   box-shadow: 0 0 0 1px var(--line);
   background: var(--surface);
   display: flex;
@@ -816,8 +875,22 @@ html.dark .theme-pill .moon-slot {
   transition: box-shadow 0.22s var(--ease);
 }
 
+.project-shot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.38s var(--ease);
+}
+
+.project-card:hover .project-shot,
 .project-placeholder-card:hover .project-shot {
   box-shadow: 0 0 0 1px var(--link-line);
+}
+
+.project-card:hover .project-shot-img {
+  transform: scale(1.018);
 }
 
 .placeholder-tag {
@@ -833,10 +906,36 @@ html.dark .theme-pill .moon-slot {
   gap: 2px;
 }
 
+.project-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.project-card-title-link {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
 .project-card-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 15px;
   font-weight: 400;
   color: var(--ink);
+}
+
+.project-card:hover .project-card-title-link .row-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.project-card-source {
+  font-size: 12.5px;
+  flex-shrink: 0;
 }
 
 .project-card-foot .row-meta {
@@ -1303,6 +1402,12 @@ html.dark .theme-pill .moon-slot {
     grid-template-columns: 1fr;
   }
 
+  .project-row-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
   .foot-row {
     flex-direction: column;
     align-items: flex-start;
@@ -1339,6 +1444,8 @@ html.dark .theme-pill .moon-slot {
 .menu-button:active,
 .mobile-pill:active,
 .toggle-opt:active,
+.project-meta-link:active,
+.project-card-source:active,
 .activity-ctrl-btn:active,
 .pad-btn:active,
 .copy-icon-btn:active,
@@ -1347,7 +1454,8 @@ html.dark .theme-pill .moon-slot {
   transform: scale(0.955);
 }
 
-.row:not(.row-static):active {
+.row:not(.row-static):active,
+.project-card-media:active {
   transform: scale(0.992);
 }
 
