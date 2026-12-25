@@ -59,7 +59,7 @@
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300..800&family=Manrope:wght@400..700&family=Noto+Sans+Devanagari:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=17.2">
+  <link rel="stylesheet" href="styles.css?v=18.0">
 </head>
 <body class="quiet">
   <div id="top" class="canvas">
@@ -430,6 +430,11 @@
         </div>
       </footer>
     </div>
+
+    <!-- Bottom Atmospheric Orbital Drift Backdrop -->
+    <div class="orbital-footer" aria-hidden="true">
+      <canvas id="orbital-drift" width="1600" height="900" data-orbital-scene="drift"></canvas>
+    </div>
   </div>
 
   <div class="haptic-bridge" aria-hidden="true">
@@ -437,6 +442,7 @@
     <label for="ios-haptic-switch" id="ios-haptic-label"></label>
   </div>
 
-  <script src="script.js?v=17.2"></script>
+  <script src="orbital-drift.js?v=18.0"></script>
+  <script src="script.js?v=18.0"></script>
 </body>
 </html>
