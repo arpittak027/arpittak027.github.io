@@ -573,56 +573,27 @@
         }
       }
 
+      if (isRing) walker(false, out);
+
       if (lightMode) {
-        // Crisp cobalt-Bayer pointillism on warm paper (#faf8f3), matching PaperSky
+        // Deep twilight indigo sky (#0d111c) tailored for Light Mode's warm gallery mat
         for (let i = 0; i < size; i++) {
           const from = i * 3;
           const to = i * 4;
-          const fr = frame[from];
-          const fg = frame[from + 1];
-          const fb = frame[from + 2];
-          const rawLum = 0.22 * fr + 0.34 * fg + 0.88 * fb;
-          if (rawLum < 0.018) {
-            out[to] = 250;
-            out[to + 1] = 248;
-            out[to + 2] = 243;
-            out[to + 3] = 255;
-            continue;
-          }
           const th = threshold[i];
-          const v = lut[min(8191, (rawLum * 980) | 0)] / 255;
-          const gated = max(0, (v - 0.022) / 0.978);
-          const q = clip(((gated * 5 + th) | 0) / 5);
-          const ink = clip(0.16 * gated + 0.84 * q);
-          if (ink <= 0.005) {
-            out[to] = 250;
-            out[to + 1] = 248;
-            out[to + 2] = 243;
-            out[to + 3] = 255;
-            continue;
-          }
-          if (fr > fb * 1.18) {
-            // Warm sun/rose star accents
-            out[to] = mix(250, 224, ink);
-            out[to + 1] = mix(248, 82, ink);
-            out[to + 2] = mix(243, 44, ink);
-          } else {
-            // Deepening cobalt (#2c4ee8) to midnight sapphire (#182a84)
-            const deep = max(0, (ink - 0.6) / 0.4);
-            const tr = mix(44, 24, deep);
-            const tg = mix(78, 42, deep);
-            const tb = mix(232, 132, deep);
-            out[to] = mix(250, tr, ink);
-            out[to + 1] = mix(248, tg, ink);
-            out[to + 2] = mix(243, tb, ink);
-          }
+          const vr = lut[min(8191, (frame[from] * 1024) | 0)];
+          const vg = lut[min(8191, (frame[from + 1] * 1024) | 0)];
+          const vb = lut[min(8191, (frame[from + 2] * 1024) | 0)];
+          const dr = 0.24 * vr + 0.76 * (((vr / 43 + 0.5 + th) | 0) * 43);
+          const dg = 0.24 * vg + 0.76 * (((vg / 43 + 0.5 + th) | 0) * 43);
+          const db = 0.24 * vb + 0.76 * (((vb / 43 + 0.5 + th) | 0) * 43);
+          out[to] = 13 + dr * 0.95;
+          out[to + 1] = 17 + dg * 0.95;
+          out[to + 2] = 28 + db * 0.96;
           out[to + 3] = 255;
         }
-        if (isRing) walker(true, out);
         return;
       }
-
-      if (isRing) walker(false, out);
 
       for (let i = 0; i < size; i++) {
         const from = i * 3;

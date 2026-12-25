@@ -1091,16 +1091,18 @@ html.dark .theme-pill .moon-slot {
 .orbital-footer {
   margin-top: 26px;
   width: 100%;
-  aspect-ratio: 16 / 9;
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 0 0 1px var(--line);
   background: var(--paper);
-  transition: box-shadow 0.25s var(--ease);
+  transition: background-color 0.25s var(--ease), box-shadow 0.25s var(--ease), padding 0.25s var(--ease), border-radius 0.25s var(--ease);
 }
 
 html.light .orbital-footer {
-  box-shadow: 0 0 0 1px var(--line), 0 4px 20px rgba(57, 53, 47, 0.05);
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--raised);
+  box-shadow: 0 0 0 1px var(--line), 0 8px 26px rgba(57, 53, 47, 0.08);
 }
 
 #orbital-drift {
@@ -1109,9 +1111,14 @@ html.light .orbital-footer {
   height: auto;
   aspect-ratio: 16 / 9;
   pointer-events: none;
-  background: var(--paper);
+  background: #000000;
   opacity: 0;
-  transition: opacity 0.9s var(--ease);
+  transition: opacity 0.9s var(--ease), border-radius 0.25s var(--ease);
+}
+
+html.light #orbital-drift {
+  border-radius: 8px;
+  background: #0d111c;
 }
 
 #orbital-drift[data-ready="true"] {
@@ -1394,6 +1401,15 @@ html.light .orbital-footer {
   .orbital-footer {
     margin-top: 22px;
     border-radius: 10px;
+  }
+
+  html.light .orbital-footer {
+    padding: 5px;
+    border-radius: 12px;
+  }
+
+  html.light #orbital-drift {
+    border-radius: 7px;
   }
 
   .site-header {
