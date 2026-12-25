@@ -486,7 +486,7 @@
         }
       }
 
-      function stroke(x1, y1, x2, y2, r, end = r, color = [0.007, 0.008, 0.012], lightRgb = [36, 34, 32]) {
+      function stroke(x1, y1, x2, y2, r, end = r, color = [0.007, 0.008, 0.012], lightRgb = [30, 36, 48]) {
         const n = Math.ceil(Math.hypot(x2 - x1, y2 - y1) * sz * d * 1.7);
         for (let i = 0; i <= n; i++) {
           const f = i / max(1, n);
@@ -525,7 +525,7 @@
       stroke(0, -32, 0.3, -30, 2.7, 2.58);
       stroke(-3.85, -24, -5.44, -18, 1.45, 1.1);
       stroke(-5.44, -18, -5.1, -14, 1.1, 0.86);
-      stroke(-4.65, -23, -5.33, -18, 2.1, 1.65, [0.017, 0.02, 0.03], [64, 72, 92]);
+      stroke(-4.65, -23, -5.33, -18, 2.1, 1.65, [0.017, 0.02, 0.03], [58, 70, 94]);
       stroke(3.67, -24, 5.4, -18, 1.37, 1.22);
       stroke(5.4, -18, 5.7, -13, 1.1, 0.86);
     }
@@ -573,10 +573,9 @@
         }
       }
 
-      if (isRing) walker(false, out);
-
       if (lightMode) {
-        // Deep twilight indigo sky (#0d111c) tailored for Light Mode's warm gallery mat
+        // Airy glacier-white daylight palette: pale ice sky (#eaf1fc),
+        // cool glacier-blue orbital bands, and a luminous #ffffff sunlit rim.
         for (let i = 0; i < size; i++) {
           const from = i * 3;
           const to = i * 4;
@@ -587,13 +586,30 @@
           const dr = 0.24 * vr + 0.76 * (((vr / 43 + 0.5 + th) | 0) * 43);
           const dg = 0.24 * vg + 0.76 * (((vg / 43 + 0.5 + th) | 0) * 43);
           const db = 0.24 * vb + 0.76 * (((vb / 43 + 0.5 + th) | 0) * 43);
-          out[to] = 13 + dr * 0.95;
-          out[to + 1] = 17 + dg * 0.95;
-          out[to + 2] = 28 + db * 0.96;
+          const lum = clip((0.2126 * dr + 0.7152 * dg + 0.0722 * db) / 255);
+
+          if (lum < 0.06) {
+            const t = lum / 0.06;
+            out[to] = 234 + 13 * t;
+            out[to + 1] = 241 + 9 * t;
+            out[to + 2] = 252 + 3 * t;
+          } else {
+            const ridge = pow(lum, 1.65);
+            const band = sin(min(1, lum * 1.45) * PI) * 0.62;
+            const baseR = 234 - 118 * band;
+            const baseG = 241 - 82 * band;
+            const baseB = 252 - 22 * band;
+            out[to] = baseR + (255 - baseR) * ridge;
+            out[to + 1] = baseG + (255 - baseG) * ridge;
+            out[to + 2] = baseB + (255 - baseB) * ridge;
+          }
           out[to + 3] = 255;
         }
+        if (isRing) walker(true, out);
         return;
       }
+
+      if (isRing) walker(false, out);
 
       for (let i = 0; i < size; i++) {
         const from = i * 3;

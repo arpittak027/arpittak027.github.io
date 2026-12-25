@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.setItem('theme', isLight ? 'light' : 'dark');
     } catch (_) {}
     if (metaTheme) {
-      metaTheme.setAttribute('content', isLight ? '#faf8f3' : '#000000');
+      metaTheme.setAttribute('content', isLight ? '#ffffff' : '#000000');
     }
   }
 

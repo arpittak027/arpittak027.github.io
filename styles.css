@@ -35,24 +35,24 @@ html {
   color-scheme: dark;
 }
 
-/* Light Theme (Warm Off-White Paper) */
+/* Light Theme (Clean Crisp White) */
 html.light {
-  --paper: #faf8f3;
-  --ink: #39352f;
-  --muted: #736d64;
-  --line: #e7e2d9;
-  --link-line: #c9c1b4;
-  --surface: #f1ede5;
-  --surface-70: rgba(241, 237, 229, 0.74);
-  --raised: #fffdf9;
+  --paper: #ffffff;
+  --ink: #171717;
+  --muted: #666666;
+  --line: #e5e5e5;
+  --link-line: #c4c4c4;
+  --surface: #f4f4f5;
+  --surface-70: rgba(244, 244, 245, 0.76);
+  --raised: #ffffff;
   --accent: #e8552a;
   --accent-soft: color-mix(in srgb, #e8552a 8%, transparent);
-  --green-0: #e9ede7;
+  --green-0: #ebedf0;
   --green-1: #b7dbb0;
   --green-2: #78bc72;
   --green-3: #408b46;
   --green-4: #206331;
-  --scrollbar: #c5beb2;
+  --scrollbar: #d4d4d8;
   color-scheme: light;
 }
 
@@ -188,15 +188,15 @@ html.dark {
 }
 
 html.light {
-  --glass-bg: rgba(250, 248, 243, 0.68);
-  --glass-border: rgba(57, 53, 47, 0.12);
-  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(57, 53, 47, 0.05);
-  --glass-shadow: 0 10px 28px rgba(57, 53, 47, 0.08);
-  --track-bg: rgba(57, 53, 47, 0.045);
-  --track-border: rgba(57, 53, 47, 0.08);
-  --thumb-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 237, 229, 0.78) 100%);
-  --thumb-border: rgba(57, 53, 47, 0.12);
-  --thumb-shadow: inset 0 1px 0 #ffffff, 0 2px 8px rgba(57, 53, 47, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.76);
+  --glass-border: rgba(23, 23, 23, 0.1);
+  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(23, 23, 23, 0.04);
+  --glass-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+  --track-bg: rgba(23, 23, 23, 0.04);
+  --track-border: rgba(23, 23, 23, 0.07);
+  --thumb-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 244, 245, 0.85) 100%);
+  --thumb-border: rgba(23, 23, 23, 0.1);
+  --thumb-shadow: inset 0 1px 0 #ffffff, 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 .site-header {
@@ -1095,14 +1095,12 @@ html.dark .theme-pill .moon-slot {
   overflow: hidden;
   box-shadow: 0 0 0 1px var(--line);
   background: var(--paper);
-  transition: background-color 0.25s var(--ease), box-shadow 0.25s var(--ease), padding 0.25s var(--ease), border-radius 0.25s var(--ease);
+  transition: background-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
 html.light .orbital-footer {
-  padding: 6px;
-  border-radius: 14px;
-  background: var(--raised);
-  box-shadow: 0 0 0 1px var(--line), 0 8px 26px rgba(57, 53, 47, 0.08);
+  background: #eaf1fc;
+  box-shadow: 0 0 0 1px var(--line), 0 4px 20px rgba(0, 0, 0, 0.04);
 }
 
 #orbital-drift {
@@ -1113,12 +1111,11 @@ html.light .orbital-footer {
   pointer-events: none;
   background: #000000;
   opacity: 0;
-  transition: opacity 0.9s var(--ease), border-radius 0.25s var(--ease);
+  transition: opacity 0.9s var(--ease);
 }
 
 html.light #orbital-drift {
-  border-radius: 8px;
-  background: #0d111c;
+  background: #eaf1fc;
 }
 
 #orbital-drift[data-ready="true"] {
@@ -1401,15 +1398,6 @@ html.light #orbital-drift {
   .orbital-footer {
     margin-top: 22px;
     border-radius: 10px;
-  }
-
-  html.light .orbital-footer {
-    padding: 5px;
-    border-radius: 12px;
-  }
-
-  html.light #orbital-drift {
-    border-radius: 7px;
   }
 
   .site-header {
